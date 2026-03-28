@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link Alliance - BSC Mainnet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img class="avatar" src="./avatar.svg" alt="Link avatar" />
+        <div class="brand-text">
+          <div class="brand-title" id="brandTitle">Link Alliance</div>
+          <div class="brand-sub" id="brandSub">Alliance of Links · BSC Mainnet</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="connectBtn" class="btn primary">Connect Wallet</button>
+        <button id="switchChainBtn" class="btn ghost">Switch to BSC Mainnet</button>
+        <button id="langToggleBtn" class="btn ghost">中文</button>
+      </div>
+    </header>
+
+    <section class="hero card">
+      <div class="hero-header">
+        <div class="hero-title">
+          <h1 id="heroTitle">On-Chain Staking Hub</h1>
+          <p class="sub" id="heroSub">Efficient staking · Agent rewards · Cross-chain synergy</p>
+        </div>
+        <div class="hero-pill" id="heroPill">Operations Bulletin · Rules Update</div>
+      </div>
+    </section>
+
+    <section class="card wallet-card">
+      <div class="kv-grid">
+        <p><span id="walletLabel">Wallet</span> <span id="wallet">Not connected</span></p>
+        <p><span id="networkLabel">Network</span> <span id="network">Unknown</span></p>
+        <p><span id="linkBalanceLabel">LINK Balance</span> <span id="linkBalance">-</span></p>
+        <p><span id="allowanceLabel">Allowance</span> <span id="allowance">-</span></p>
+      </div>
+    </section>
+
+    <div class="grid-two">
+      <section class="card">
+        <h2 id="stakingTitle">Staking</h2>
+        <label id="stakeAmountLabel">Stake Amount (LINK)</label>
+        <input id="amount" type="number" min="0" step="1" placeholder="e.g. 1" data-i18n-placeholder="amountPlaceholder" />
+        <div class="row actions-row">
+          <button id="previewBtn" class="btn ghost">Preview Net &amp; Yield</button>
+          <button id="approveBtn" class="btn">Approve</button>
+          <button id="depositBtn" class="btn primary">Deposit</button>
+        </div>
+        <label id="referrerLabel">Referrer Address (first-time binding)</label>
+        <input id="referrer" type="text" placeholder="0x..." data-i18n-placeholder="addressPlaceholder" />
+        <button id="depositWithRefBtn" class="btn">Deposit with Referrer</button>
+
+        <div class="preview">
+          <p><span id="pvValidLabel">Valid</span> <span id="pvValid">-</span></p>
+          <p><span id="pvBaseLabel">Interest Base (99%)</span> <span id="pvBase">-</span></p>
+          <p><span id="pvDurationLabel">Duration (sec)</span> <span id="pvDuration">-</span></p>
+          <p><span id="pvRateLabel">Rate (BP)</span> <span id="pvRate">-</span></p>
+          <p><span id="pvInterestLabel">Est. Interest</span> <span id="pvInterest">-</span></p>
+          <p><span id="pvPayoutLabel">Est. Payout</span> <span id="pvPayout">-</span></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 id="withdrawTitle">Withdraw &amp; Agent</h2>
+        <label id="manualWithdrawLabel">Manual Withdraw stakeId</label>
+        <input id="withdrawStakeId" type="number" min="0" step="1" placeholder="e.g. 0" data-i18n-placeholder="stakeIdPlaceholder" />
+        <button id="manualWithdrawBtn" class="btn">manualWithdrawMatured</button>
+
+        <label id="pressOldLabel">Press-stake Withdraw oldStakeId</label>
+        <input id="pressOldId" type="number" min="0" step="1" placeholder="e.g. 0" data-i18n-placeholder="stakeIdPlaceholder" />
+        <label id="pressNewAmountLabel">New Stake Amount (LINK)</label>
+        <input id="pressNewAmount" type="number" min="0" step="1" placeholder="e.g. 1" data-i18n-placeholder="amountPlaceholder" />
+        <button id="pressWithdrawBtn" class="btn">withdrawWithPressStake</button>
+
+        <button id="claimAgentBtn" class="btn ghost">Claim Agent Rewards</button>
+      </section>
+
+      <section class="card">
+        <h2 id="teamTitle">My Team</h2>
+        <div class="row actions-row">
+          <button id="refreshTeamBtn" class="btn ghost">Refresh Team Data</button>
+        </div>
+        <div class="kv-grid">
+          <p><span id="agentLevelLabel">Agent Level</span> <span id="agentLevel">-</span></p>
+          <p><span id="teamCountLabel">Team Members</span> <span id="teamCount">-</span></p>
+          <p><span id="pendingRewardsLabel">Pending Rewards</span> <span id="pendingRewards">-</span></p>
+          <p><span id="agentStatusLabel">Agent Status</span> <span id="agentStatus">-</span></p>
+          <p><span id="downlineCountLabel">Downline Agents</span> <span id="downlineCount">-</span></p>
+        </div>
+        <pre id="teamDetail">-</pre>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 id="queryTitle">Query</h2>
+      <div class="row actions-row">
+        <button id="refreshMyBtn" class="btn ghost">Refresh My Data</button>
+      </div>
+      <div class="kv-grid">
+        <p><span id="totalStakesLabel">Total Stakes</span> <span id="myStakeCount">-</span></p>
+      </div>
+      <label id="queryStakeLabel">Query stakeId</label>
+      <input id="queryStakeId" type="number" min="0" step="1" placeholder="e.g. 0" data-i18n-placeholder="stakeIdPlaceholder" />
+      <button id="queryStakeBtn" class="btn">Query Stake</button>
+      <pre id="stakeDetail">-</pre>
+    </section>
+
+    <section class="card">
+      <h2 id="logTitle">Log</h2>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
